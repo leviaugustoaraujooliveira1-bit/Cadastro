@@ -1,0 +1,330 @@
+/* ==============================
+   1. Google Fonts & Reset Profissional
+   ============================== */
+/* Usando Space Grotesk para um visual mais 'Tech' */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+:root {
+  /* Paleta Premium 'Cyberpunk' */
+  --bg-dark: #050509;        /* Fundo profundo */
+  --bg-card: rgba(20, 20, 35, 0.6); /* Vidro escuro */
+  --text-primary: #e0e0e6;   /* Quase branco */
+  --text-secondary: #9494b8; /* Cinza azulado */
+  
+  /* Cores de Destaque */
+  --color-electric: #00f2fe; /* Azul elétrico */
+  --color-neon: #4facfe;     /* Azul neon */
+  --color-violet: #8e2de2;   /* Violeta */
+
+  /* Gradientes */
+  --grad-main: linear-gradient(135deg, #00f2fe 0%, #8e2de2 100%);
+  --grad-text: linear-gradient(100deg, #ffffff 20%, #00f2fe 50%, #8e2de2 80%);
+
+  /* Efeitos de Profundidade 3D */
+  --shadow-glass: 0 16px 32px rgba(0, 0, 0, 0.4);
+  --border-glass: 1px solid rgba(255, 255, 255, 0.08);
+  --shadow-neon: 0 0 20px rgba(0, 242, 254, 0.3);
+
+  /* Transições e Curvas */
+  --ease-3d: cubic-bezier(0.23, 1, 0.32, 1); /* Curva suave para efeitos 3D */
+  --transition-fast: all 0.2s var(--ease-3d);
+  --transition-slow: all 0.5s var(--ease-3d);
+}
+
+/* Reset Básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text-primary);
+  font-size: 1.6rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Animação de entrada na página */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main > *, section > * {
+  animation: fadeIn 0.8s var(--ease-3d) forwards;
+}
+
+/* Links & Títulos Globais */
+a { text-decoration: none; color: inherit; transition: var(--transition-fast); }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 700; color: #fff; letter-spacing: -1px; }
+
+/* ==============================
+   2. Header (Navegação Minimalista)
+   ============================== */
+.header {
+  position: fixed;
+  top: 0; width: 100%; z-index: 1000;
+  background: rgba(5, 5, 9, 0.8);
+  backdrop-filter: blur(12px); /* Efeito de vidro borrado */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.header__container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1.8rem 3rem;
+}
+
+.header__list {
+  display: flex;
+  justify-content: flex-end;
+  gap: 3.5rem;
+}
+
+.header__link {
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.header__link::after {
+  content: ''; position: absolute; bottom: -5px; left: 0;
+  width: 0; height: 1px; background: var(--grad-main);
+  transition: var(--transition-fast);
+}
+
+.header__link:hover { color: #fff; text-shadow: 0 0 8px #fff; }
+.header__link:hover::after { width: 100%; }
+
+/* ==============================
+   3. Main (Hero 3D Sophisticated)
+   ============================== */
+.main {
+  height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+  perspective: 2000px; /* Perspectiva mais profunda para o 3D */
+  padding: 0 2rem;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(142, 45, 226, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.1) 0%, transparent 40%);
+}
+
+.main__content {
+  background: var(--bg-card);
+  padding: 8rem 6rem;
+  border-radius: 24px;
+  border: var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  
+  /* Efeito 3D Inicial */
+  transform: translateZ(0px) rotateX(0deg) rotateY(0deg);
+  transition: var(--transition-slow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Brilho de reflexo no card 3D (Reflexo de Vidro) */
+.main__content::before {
+  content: ''; position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 60%);
+  transform: rotate(-30deg);
+  transition: var(--transition-slow);
+  pointer-events: none;
+}
+
+/* Interação 3D ao passar o mouse */
+.main__content:hover {
+  transform: translateZ(50px) rotateX(4deg) rotateY(-4deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  border-color: rgba(0, 242, 254, 0.2);
+}
+
+.main__content:hover::before {
+  transform: rotate(-30deg) translate(10%, 10%);
+}
+
+.main__title h1 {
+  font-size: 7rem;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  /* Título com gradiente animado */
+  background: var(--grad-text);
+  background-size: 200% auto;
+  -webkit-text-fill-color: transparent;
+  animation: shineText 4s linear infinite;
+}
+
+@keyframes shineText {
+  to { background-position: 200% center; }
+}
+
+.main__effect {
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 5rem;
+  letter-spacing: 1px;
+}
+
+/* Botões Sociais (Microinterações) */
+.main__social {
+  display: flex; justify-content: center; gap: 3rem;
+}
+
+.main__btn {
+  display: flex; justify-content: center; align-items: center;
+  width: 65px; height: 65px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.main__btn img {
+  width: 28px; height: 28px;
+  filter: brightness(0) invert(0.9); /* Quase branco */
+  transition: var(--transition-fast);
+  z-index: 2;
+}
+
+/* Efeito de preenchimento de fundo no hover */
+.main__btn::before {
+  content: ''; position: absolute; inset: 0;
+  border-radius: 18px; background: var(--grad-main);
+  opacity: 0; transition: var(--transition-fast);
+  z-index: 1;
+}
+
+.main__btn:hover {
+  transform: translateY(-8px) translateZ(20px); /* Move em 3D */
+  border-color: transparent;
+  box-shadow: var(--shadow-neon);
+}
+
+.main__btn:hover::before { opacity: 1; }
+.main__btn:hover img { filter: brightness(0) invert(1); transform: scale(1.1); }
+
+/* ==============================
+   4. Sobre Mim (Layout Limpo)
+   ============================== */
+.about {
+  padding: 12rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about__h2, .portfolio__h2 {
+  font-size: 4.5rem;
+  margin-bottom: 6rem;
+  text-align: center;
+  position: relative;
+}
+
+/* Sublinhado Estiloso */
+.about__h2::after, .portfolio__h2::after {
+  content: ''; position: absolute; bottom: -15px; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 4px;
+  background: var(--grad-main);
+  border-radius: 2px;
+}
+
+.about__info {
+  background: var(--bg-card);
+  padding: 5rem;
+  border-radius: 20px;
+  border: var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  position: relative;
+  transition: var(--transition-slow);
+}
+
+/* Borda lateral neon ativada no hover */
+.about__info::before {
+  content: ''; position: absolute; left: 0; top: 20px; bottom: 20px;
+  width: 3px; background: var(--grad-main);
+  border-radius: 0 3px 3px 0;
+  opacity: 0.3; transition: var(--transition-fast);
+}
+
+.about__info:hover {
+  transform: translateY(-5px);
+  border-color: rgba(142, 45, 226, 0.2);
+}
+
+.about__info:hover::before { opacity: 1; width: 4px;}
+
+.about__p p {
+  color: var(--text-secondary);
+  font-weight: 300;
+  font-size: 1.8rem;
+  margin-bottom: 2.5rem;
+}
+
+.about__p b {
+  color: #fff;
+  font-weight: 500;
+  background: rgba(0, 242, 254, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+/* ==============================
+   5. Portfólio & Footer
+   ============================== */
+.portfolio { padding: 12rem 2rem; }
+.portfolio__container { max-width: 1300px; margin: 0 auto; text-align: center; }
+
+.footer {
+  text-align: center;
+  padding: 4rem;
+  background: #030306;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  font-size: 1.4rem;
+  color: #555870;
+  letter-spacing: 1px;
+}
+
+/* ==============================
+   6. Responsividade (Mobile Máximo)
+   ============================== */
+@media (max-width: 768px) {
+  html { font-size: 50%; } /* Ajuste global de fonte */
+
+  .header__list { justify-content: center; padding: 0; gap: 2.5rem; }
+
+  .main { perspective: 1000px; padding-top: 8rem; }
+  
+  .main__content {
+    padding: 6rem 3rem;
+    width: 100%;
+    /* Desativa rotação 3D pesada no mobile para performance */
+    transform: none !important; 
+  }
+
+  .main__title h1 { font-size: 4.5rem; }
+  .main__effect { font-size: 1.8rem; margin-bottom: 4rem; }
+
+  .main__social { gap: 2rem; }
+  .main__btn { width: 55px; height: 55px; border-radius: 14px; }
+
+  .about { padding: 8rem 2rem; }
+  .about__info { padding: 3rem; }
+  .about__h2 { font-size: 3.5rem; }
+}
